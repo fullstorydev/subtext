@@ -1,6 +1,6 @@
 ---
 name: subtext-device
-description: Read Fullstory data from a native iOS or React Native app while driving it in the local iOS Simulator with `sightmap device`. Asks before recording anything to Fullstory (default: local only). When the user opts in, combine the app's Fullstory session (which tap and screen caused each request) with `sightmap device network` (exact routes, headers and bodies, live), find the session URL, notice when the SDK ends a session, and split the work into a producer that drives and a consumer that reads, running at the same time. Use when an agent drives an iOS app on the Simulator and needs its captured network or console data, or authors `.sightmap/` requests and messages from it.
+description: "Read Fullstory data from a native iOS or React Native app while driving it in the local iOS Simulator with `sightmap device`. Asks before recording anything to Fullstory (default: local only). When the user opts in, combine the app's Fullstory session (which tap and screen caused each request) with `sightmap device network` (exact routes, headers and bodies, live), find the session URL, notice when the SDK ends a session, and split the work into a producer that drives and a consumer that reads, running at the same time. Use when an agent drives an iOS app on the Simulator and needs its captured network or console data, or authors `.sightmap/` requests and messages from it."
 ---
 
 # Subtext × sightmap device
