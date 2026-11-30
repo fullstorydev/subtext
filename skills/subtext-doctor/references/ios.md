@@ -20,6 +20,17 @@
 
 Not yet observed for named components. In the sample run, `review-open`'s flow listed UIKit and SwiftUI class names (e.g. `SwiftUI.TabItem.RootView`, `UITrackingElementWindowController`), and tap text was masked by default privacy. Find a view whose identifier you know (an `accessibilityIdentifier`, say) in a `review-snapshot` tree, record which attribute carries it, and write the static pass from that.
 
+## SwiftUI check
+
+For a SwiftUI app, check these before trusting a corpus in review. The SDK alone records SwiftUI content as anonymous `swiftui` layers with no ids, types or text; the SwiftUI plugin (`FullStorySwiftUIWrapper`) gives each app view and control its own layer. The hooks and what each side shows are in `subtext-device`, "SwiftUI apps: which hooks hold in review".
+
+- **Is the plugin in the build?** Take a `review-snapshot` with `lens: full` of a SwiftUI screen. Layers that are all `swiftui` with no `#id` and no type name mean the build doesn't run the plugin. Report it under "App build".
+- **Are `.accessibilityIdentifier`s set on the key controls?** Search the sources for the buttons, fields and switches the flows use. Missing ones can't be matched in review or in `sightmap device` by id; the fix is in the app.
+- **Does each id show in the snapshot?** Compare the identifiers in the source with `#id`s in the `lens: full` snapshot. A `TextField`, a segmented `Picker` or a `Stepper` may have an id in the source and none in the session; record which controls, don't assume.
+- **Text is masked by default**, so a definition keyed on text won't match. Prefer ids.
+
+Observed only on one small SwiftUI sample app, so treat the above as *open* until a field test on a real app.
+
 ## Carried over from React Native on iOS
 
 These were seen through the same mobile SDK under React Native. Expect them here too, but confirm before relying on them:
